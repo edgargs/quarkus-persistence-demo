@@ -1,0 +1,24 @@
+meta {
+  name: SavePet
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/pets
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "id":1,
+    "category":"cat",
+    "name": "Sagat",
+    "age":4
+  }
+}
+
+settings {
+  encodeUrl: true
+}
