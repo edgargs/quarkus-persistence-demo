@@ -30,7 +30,7 @@ public class PetService {
     entity.setName(dto.name());
     entity.setAge(dto.age());
 
-    petRepository.save(entity);
+    petRepository.persist(entity);
 
     var pet = new PetDomain(
         entity.getId(),
@@ -42,6 +42,6 @@ public class PetService {
   }
 
   public void remove(Integer id) {
-    petRepository.removeById(id);
+    petRepository.deleteById(id);
   }
 }
