@@ -13,7 +13,8 @@ public class PetService {
   }
 
   public List<PetDomain> findAll() {
-    var pets = petRepository.findAll().stream().map(
+    var pets = petRepository.findAll().toList()
+        .stream().map(
         e -> new PetDomain(
             e.getId(),
             e.getCategory(),
@@ -30,7 +31,7 @@ public class PetService {
     entity.setName(dto.name());
     entity.setAge(dto.age());
 
-    petRepository.persist(entity);
+    petRepository.save(entity);
 
     var pet = new PetDomain(
         entity.getId(),

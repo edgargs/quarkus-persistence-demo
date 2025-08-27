@@ -1,9 +1,10 @@
 package org.acme;
 
-import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
-import jakarta.enterprise.context.ApplicationScoped;
 
-@ApplicationScoped
-public class PetRepository implements PanacheRepositoryBase<PetEntity, Integer> {
+import jakarta.data.repository.CrudRepository;
+import jakarta.data.repository.Repository;
+
+@Repository
+public interface PetRepository extends CrudRepository<PetEntity, Integer> {
 
 }

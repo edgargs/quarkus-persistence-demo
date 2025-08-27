@@ -18,10 +18,16 @@ dependencies {
     implementation("io.quarkus:quarkus-rest-jackson")
 
     // Hibernate ORM specific dependencies
-    implementation("io.quarkus:quarkus-hibernate-orm-panache")
+    implementation("io.quarkus:quarkus-hibernate-orm")
+
+    implementation 'jakarta.data:jakarta.data-api'
     // JDBC driver dependencies
     implementation("io.quarkus:quarkus-jdbc-h2")
 
+    // Enforce the version management of your annotation processor dependencies,
+    // so that there's no need to define an explicit version of the hibernate-processor
+    annotationProcessor enforcedPlatform("${quarkusPlatformGroupId}:${quarkusPlatformArtifactId}:${quarkusPlatformVersion}")
+    annotationProcessor 'org.hibernate.orm:hibernate-processor'
 }
 
 group = 'org.acme'
