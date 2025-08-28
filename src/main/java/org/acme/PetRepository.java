@@ -2,6 +2,7 @@ package org.acme;
 
 import jakarta.inject.Singleton;
 import jakarta.persistence.EntityManager;
+import java.util.Arrays;
 import java.util.List;
 
 @Singleton
@@ -24,5 +25,17 @@ public class PetRepository {
   public void removeById(Integer id) {
     var entity = em.getReference(PetEntity.class, id);
     em.remove(entity);
+  }
+
+  public List<PetEntity> findByAge(Integer age) {
+    // JPQL query
+    return em.createQuery(
+        """
+            SELECT e 
+            FROM PetEntity e
+            WHERE e.age <= :paramAge
+            """, PetEntity.class )
+        .setParameter("paramAge",age)
+        .getResultList();
   }
 }

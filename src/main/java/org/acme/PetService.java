@@ -44,4 +44,15 @@ public class PetService {
   public void remove(Integer id) {
     petRepository.removeById(id);
   }
+
+  public List<PetDomain> findByAge(Integer age) {
+    return petRepository.findByAge(age).stream().map(
+        e -> new PetDomain(
+            e.getId(),
+            e.getCategory(),
+            e.getName(),
+            e.getAge()
+        )
+    ).toList();
+  }
 }
