@@ -9,6 +9,6 @@ public class PetRepository implements PanacheRepositoryBase<PetEntity, Integer> 
 
   public List<PetEntity> findByAge(Integer age) {
     // PanacheQL (a subset of JPQL)
-    return list("age <= ?", age);
+    return list("age <= ?1", age);
   }
 }
