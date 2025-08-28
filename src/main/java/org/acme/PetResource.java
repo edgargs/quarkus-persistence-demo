@@ -5,6 +5,7 @@ import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.QueryParam;
 import java.util.List;
 
 @Path("/pets")
@@ -37,5 +38,11 @@ public class PetResource {
         var pets = petService.findAll();
 
         return pets;
+    }
+
+    @GET
+    @Path("/filterAge")
+    public List<PetDomain> listByAge(@QueryParam("age") Integer age) {
+      return petService.findByAge(age);
     }
 }
